@@ -64,7 +64,7 @@ public class UserFormActivity extends AppCompatActivity {
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
             getSupportActionBar().setDisplayShowTitleEnabled(false);
         }
-        binding.toolbarUserForm.setNavigationOnClickListener(v -> onBackPressed());
+        binding.toolbarUserForm.setNavigationOnClickListener(v -> finish());
     }
 
     private void setupDatePicker() {

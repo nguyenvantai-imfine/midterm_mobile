@@ -51,6 +51,9 @@ public class StudentFormActivity extends AppCompatActivity {
 
     private void populateForm(Student student) {
         if (student == null) return;
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().setTitle("Cập nhật thông tin Sinh viên");
+        }
         binding.etStudentCode.setText(student.getStudentCode());
         binding.etStudentCode.setEnabled(false); // Code cannot be modified during edit
 
@@ -62,7 +65,7 @@ public class StudentFormActivity extends AppCompatActivity {
         binding.etEmail.setText(student.getEmail());
         binding.etPhone.setText(student.getPhone());
         binding.etAddress.setText(student.getAddress());
-        binding.btnSave.setText("CẬP NHẬT SINH VIÊN");
+        binding.btnSave.setText("CẬP NHẬT THÔNG TIN");
     }
 
     private void saveStudent() {

@@ -41,10 +41,20 @@ public class UserListActivity extends AppCompatActivity implements UserAdapter.O
 
         userRepository = new UserRepository();
 
+        setupToolbar();
         setupRecyclerView();
         setupSearch();
         setupActions();
         listenToUsersRealtime();
+    }
+
+    private void setupToolbar() {
+        setSupportActionBar(binding.toolbarUserList);
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+            getSupportActionBar().setDisplayShowHomeEnabled(true);
+        }
+        binding.toolbarUserList.setNavigationOnClickListener(v -> finish());
     }
 
     private void setupRecyclerView() {

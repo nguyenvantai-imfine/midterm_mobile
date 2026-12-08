@@ -35,7 +35,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="start|center_vertical"
-                    android:inputType="textCapCharacters|text"
+                    android:inputType="text"
                     android:maxLines="1"
                     android:singleLine="true"
                     android:textAlignment="viewStart" />
@@ -121,7 +121,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:gravity="start|center_vertical"
-                        android:inputType="textCapCharacters|text"
+                        android:inputType="text"
                         android:maxLines="1"
                         android:singleLine="true"
                         android:textAlignment="viewStart" />
@@ -140,7 +140,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:gravity="start|center_vertical"
-                        android:inputType="textCapWords|text"
+                        android:inputType="text"
                         android:maxLines="1"
                         android:singleLine="true"
                         android:textAlignment="viewStart" />
@@ -195,7 +195,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="start|center_vertical"
-                    android:inputType="textCapSentences|text"
+                    android:inputType="text"
                     android:maxLines="1"
                     android:singleLine="true"
                     android:textAlignment="viewStart" />

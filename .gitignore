@@ -13,41 +13,11 @@
 .externalNativeBuild
 .cxx
 local.properties
-<<<<<<< HEAD
-
-# Android Studio
-.idea/
-*.iml
-*.iws
-
-# Gradle
-.gradle/
-build/
-**/build/
-
-# Local configuration
-local.properties
-
-# Compiled files
 *.class
 *.apk
 *.aab
 *.dex
-
-# Logs
 *.log
-
-# OS generated files
-.DS_Store
 Thumbs.db
-
-# Keystore and signing files
 *.jks
 *.keystore
-
-# Temporary files
-captures/
-.externalNativeBuild/
-.cxx/
-=======
->>>>>>> duc

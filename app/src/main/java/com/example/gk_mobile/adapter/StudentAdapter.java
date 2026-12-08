@@ -250,6 +250,10 @@ public class StudentAdapter extends RecyclerView.Adapter<StudentAdapter.StudentV
         String emailStr = student.getEmail() != null ? student.getEmail() : "";
         holder.binding.tvFacultyAndEmail.setText(facultyStr + " | " + emailStr);
 
+        // Visibility based on Role permissions (Employee is read-only)
+        boolean canManage = com.example.gk_mobile.utils.SessionManager.getInstance().canManageStudents();
+        holder.binding.layoutActions.setVisibility(canManage ? android.view.View.VISIBLE : android.view.View.GONE);
+
         holder.itemView.setOnClickListener(v -> {
             if (listener != null) listener.onItemClick(student);
         });

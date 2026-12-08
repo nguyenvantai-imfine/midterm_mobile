@@ -123,7 +123,8 @@ public class LoginActivity extends AppCompatActivity {
                 })
                 .addOnFailureListener(e -> {
                     setLoading(false);
-                    Toast.makeText(LoginActivity.this, "Lỗi kết nối cơ sở dữ liệu. Vui lòng thử lại sau!", Toast.LENGTH_SHORT).show();
+                    String errDetail = e != null && e.getMessage() != null ? e.getMessage() : "Lỗi không xác định";
+                    Toast.makeText(LoginActivity.this, "Lỗi đọc dữ liệu Firestore: " + errDetail, Toast.LENGTH_LONG).show();
                 });
     }
 

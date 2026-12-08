@@ -29,7 +29,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:hint="Khoa"
-                android:inputType="text" />
+                android:inputType="textCapWords|text" />
         </com.google.android.material.textfield.TextInputLayout>
 
         <!-- 2. Lớp (Tự động lọc theo Khoa đã chọn hoặc gợi ý độc lập) -->
@@ -43,7 +43,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:hint="Lớp"
-                android:inputType="text" />
+                android:inputType="textCapCharacters|text" />
         </com.google.android.material.textfield.TextInputLayout>
 
         <!-- 3. Tên sinh viên -->
@@ -57,7 +57,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:hint="Tên sinh viên"
-                android:inputType="text" />
+                android:inputType="textCapWords|textPersonName" />
         </com.google.android.material.textfield.TextInputLayout>
 
         <!-- 4. Tuổi -->
@@ -120,7 +120,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:hint="Mã sinh viên"
-                android:inputType="text" />
+                android:inputType="textCapCharacters|text" />
         </com.google.android.material.textfield.TextInputLayout>
 
     </LinearLayout>

@@ -22,6 +22,7 @@ import com.example.gk_mobile.R;
 import com.example.gk_mobile.adapter.StudentAdapter;
 import com.example.gk_mobile.databinding.ActivityStudentListBinding;
 import com.example.gk_mobile.model.Student;
+import com.example.gk_mobile.repository.StudentRepository;
 import com.example.gk_mobile.utils.ExcelExporter;
 import com.example.gk_mobile.utils.FileExporter;
 import com.example.gk_mobile.utils.StudentFileImporter;
@@ -37,6 +38,7 @@ public class StudentListActivity extends AppCompatActivity implements StudentAda
     private ActivityStudentListBinding binding;
     private StudentAdapter adapter;
     private FirebaseFirestore db;
+    private StudentRepository studentRepository;
     private final List<Student> studentList = new ArrayList<>();
 
     // Biến cờ phân biệt đang import Excel hay CSV
@@ -82,6 +84,7 @@ public class StudentListActivity extends AppCompatActivity implements StudentAda
         setContentView(binding.getRoot());
 
         db = FirebaseFirestore.getInstance();
+        studentRepository = new StudentRepository();
 
         setupToolbar();
         setupRecyclerView();
@@ -105,6 +108,15 @@ public class StudentListActivity extends AppCompatActivity implements StudentAda
     }
 
     private void setupActions() {
+        boolean canManage = com.example.gk_mobile.utils.SessionManager.getInstance().canManageStudents();
+
+        // Manage visibility for Employee (Read-only) vs Admin/Manager
+        // Employee can View, Search, Sort, Filter, Export CSV and Export Excel.
+        // Employee cannot Add, Edit, Delete, or Import data into database.
+        binding.fabAddStudent.setVisibility(canManage ? View.VISIBLE : View.GONE);
+        binding.btnImportExcel.setVisibility(canManage ? View.VISIBLE : View.GONE);
+        binding.btnImportCsv.setVisibility(canManage ? View.VISIBLE : View.GONE);
+
         // Nút thêm sinh viên mới
         binding.fabAddStudent.setOnClickListener(v -> {
             Intent intent = new Intent(StudentListActivity.this, StudentFormActivity.class);
@@ -369,12 +381,15 @@ public class StudentListActivity extends AppCompatActivity implements StudentAda
 
     @Override
     public void onItemClick(Student student) {
-        Toast.makeText(this, "Chọn sinh viên: " + student.getName(), Toast.LENGTH_SHORT).show();
+        Intent intent = new Intent(StudentListActivity.this, StudentDetailActivity.class);
+        intent.putExtra("student", student);
+        startActivity(intent);
     }
 
     @Override
     public void onEditStudent(Student student) {
         Intent intent = new Intent(StudentListActivity.this, StudentFormActivity.class);
+        intent.putExtra("student", student);
         startActivity(intent);
     }
 
@@ -382,9 +397,19 @@ public class StudentListActivity extends AppCompatActivity implements StudentAda
     public void onDeleteStudent(Student student) {
         new AlertDialog.Builder(this)
                 .setTitle("Xác nhận xóa")
-                .setMessage("Bạn có chắc muốn xóa sinh viên " + student.getName() + " không?")
+                .setMessage("Bạn có chắc muốn xóa sinh viên " + student.getName() + " (" + student.getStudentCode() + ") không?")
                 .setPositiveButton("Xóa", (dialog, which) -> {
-                    // Xử lý xóa trên Firestore
+                    studentRepository.deleteStudentWithCertificates(student.getStudentCode(), new StudentRepository.OnActionListener() {
+                        @Override
+                        public void onSuccess() {
+                            Toast.makeText(StudentListActivity.this, "Đã xóa sinh viên thành công!", Toast.LENGTH_SHORT).show();
+                        }
+
+                        @Override
+                        public void onError(Exception e) {
+                            Toast.makeText(StudentListActivity.this, "Lỗi khi xóa: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+                        }
+                    });
                 })
                 .setNegativeButton("Hủy", null)
                 .show();

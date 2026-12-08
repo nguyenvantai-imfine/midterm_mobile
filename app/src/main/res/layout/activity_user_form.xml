@@ -18,11 +18,12 @@
             android:id="@+id/toolbarUserForm"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
-            android:background="@android:color/white"
+            android:background="?attr/colorPrimary"
             android:elevation="2dp"
             app:navigationIcon="@android:drawable/ic_menu_revert"
+            app:navigationIconTint="@android:color/white"
             app:title="Thêm người dùng mới"
-            app:titleTextColor="#1A1A1A" />
+            app:titleTextColor="@android:color/white" />
 
         <ScrollView
             android:layout_width="match_parent"
@@ -179,7 +180,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:gravity="top|start"
-                            android:inputType="textPostalAddress|textMultiLine"
+                            android:inputType="textMultiLine|text"
                             android:maxLines="3"
                             android:minLines="2" />
                     </com.google.android.material.textfield.TextInputLayout>
